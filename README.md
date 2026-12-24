@@ -51,6 +51,25 @@ npm run dev
 
 Then open http://localhost:3000. If Chrome is somewhere unusual, set its path: `CHROME=/path/to/chrome npm run dev`. No API keys are needed.
 
+## Design references
+
+Portfolios I looked at for ideas while designing this site:
+
+| Portfolio | Link |
+|---|---|
+| Tim Quirino | [timq.xyz](https://timq.xyz) |
+| Jack Elder | [jackelder.design](https://www.jackelder.design) |
+| Thibaut Crépelle | [thibaut.cool](https://www.thibaut.cool) |
+| Claudio Guglieri | [guglieri.com](https://guglieri.com) |
+| Andrei Rybin | [andreirybin.com](https://andreirybin.com) |
+| Rohith Manikkoth | [rohithmanikkoth.framer.website](https://rohithmanikkoth.framer.website) |
+| Antoine Enault | [antoineenault.com](https://antoineenault.com) |
+| Siarhei Stashkevich | [sergestudios.com](https://sergestudios.com) |
+
+More to explore: [free Framer templates](https://www.framer.com/marketplace/templates/explore/free/)
+
+The two main influences were Jack Elder (strict black and white, stepped blocks between sections) and Siarhei Stashkevich (the portrait that moves aside as you scroll). No code or assets were copied from any of these sites.
+
 ## Built with AI assistance
 
 Claude wrote the code. I chose the direction and references, supplied the content, and gave feedback on each version.
