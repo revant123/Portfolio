@@ -39,7 +39,7 @@ if(!still)import('https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.mjs').the
 // Figures count up once, when they come into view
 if(!still)each('b[data-n]',b=>seen(b,()=>{const N=+b.dataset.n,u=b.dataset.u||'',t0=performance.now();(function go(t){const k=clamp((t-t0)/1100,0,1);b.textContent=Math.round(N*(1-(1-k)**4)).toLocaleString('en-US')+u;if(k<1)requestAnimationFrame(go)})(t0)},.8));
 let rolled=still;function total(v){const t=$('total');t.setAttribute('aria-label',v);t.setAttribute('role','img');t.replaceChildren(...[...String(v)].map((c,i)=>{const s=el('span','');for(let d=0;d<=+c;d++)s.append(el('i',d));s.style.transitionDelay=i*150+'ms';s.dataset.y=-.72*+c;s.style.transform=rolled?`translateY(${s.dataset.y}em)`:'none';return s}))}
-total(405);if(!still)seen($('total'),()=>{rolled=true;requestAnimationFrame(()=>each('#total span',s=>s.style.transform=`translateY(${s.dataset.y}em)`))},.5);
+total(408);if(!still)seen($('total'),()=>{rolled=true;requestAnimationFrame(()=>each('#total span',s=>s.style.transform=`translateY(${s.dataset.y}em)`))},.5);
 
 // Live screenshots and numbers
 const old={quickkart:RAW+'quickkart/main/docs/images/shop.png',quickserve:RAW+'QuickServe/main/docs/screenshots/checkout-desktop.png'},desk={},phone={};
@@ -78,7 +78,7 @@ $('run').onclick=async()=>{const N=+$('buyers').value,m=+$('milk').value;crowd()
 
 // Skills as keycaps
 const P={k:['QuickKart','#quickkart'],s:['QuickServe','#quickserve'],p:['Plant Disease Recognition','#plant'],i:['Sign language project','#isl'],c:['LeetCode problems','#practice'],r:['Listed on my resume','#resume']};
-const SK='Python:sp,TypeScript:ks,JavaScript:kp,Java:r,C++:c,SQL:ks,React:ks,TanStack Query:ks,HTML:ksp,CSS:ksp,FastAPI:sp,SQLAlchemy:s,Node.js:k,Express:k,REST APIs:ksp,JWT:ks,Server-Sent Events:k,Razorpay:k,PostgreSQL:ks,Redis:ks,Docker:ksp,GitHub Actions:ks,Render:ks,Vercel:sp,Railway:p,TensorFlow:p,Keras:p,PyTorch:i,Vision Transformers:i,Grad-CAM:p,pytest:s,Vitest:ks,k6:k';
+const SK='Python:sp,TypeScript:ks,JavaScript:kp,Java:r,C++:c,SQL:ks,React:ks,TanStack Query:ks,HTML:ksp,CSS:ksp,FastAPI:sp,SQLAlchemy:s,Node.js:k,Express:k,REST APIs:ksp,JWT:ks,Server-Sent Events:k,Razorpay:k,PostgreSQL:ks,Redis:ks,Docker:ksp,GitHub Actions:ks,Render:ks,Vercel:sp,Railway:p,TensorFlow:p,Keras:p,PyTorch:i,Vision Transformers:i,Grad-CAM:p,pytest:s,Vitest:ks,k6:k,scikit-learn:p,CNNs:p,Supertest:k,React Testing Library:s,MongoDB:r,OpenCV:r,Git:ksp,Claude Code:ks';
 const pit=$('pit');pit.append(...SK.split(',').map(x=>{const[a,u]=x.split(':');return el('button',a,{type:'button',value:u,ariaPressed:'false'})}));
 const pick=b=>{press(pit,b);$('used').replaceChildren(b.textContent+': ',...[...b.value].map(k=>el('a',P[k][0],{href:P[k][1]})))};pick([...pit.children].find(b=>b.textContent==='Redis'));
 let hop=()=>{};pit.onclick=e=>{const b=e.target.closest('button');if(b){pick(b);hop(b)}};
