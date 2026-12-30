@@ -5,7 +5,7 @@ import puppeteer from 'puppeteer-core';
 const SITES = {
   quickkart: { url: 'https://quickkart-acdk.onrender.com', name: 'QuickKart' },
   quickserve: { url: 'https://quick-serve-rho.vercel.app', name: 'QuickServe' },
-  isl: { url: 'https://isl-to-text-tan.vercel.app', name: 'Indian Sign Language' },
+  isl: { url: 'https://isl-to-text-tan.vercel.app/?guest', name: 'Indian Sign Language' },
   plant: { url: 'https://plant-disease-recognition-web.vercel.app', name: '' },
 };
 const wait = ms => new Promise(r => setTimeout(r, ms));
