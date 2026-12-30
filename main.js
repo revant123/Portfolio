@@ -45,7 +45,7 @@ total(408);if(!still)seen($('total'),()=>{rolled=true;requestAnimationFrame(()=>
 const old={quickkart:RAW+'quickkart/main/docs/images/shop.png',quickserve:RAW+'QuickServe/main/docs/screenshots/checkout-desktop.png'},desk={},phone={};
 const day=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 each('img[data-s]',i=>{if(old[i.dataset.s])i.src=old[i.dataset.s]});
-function photos(){for(const k in phone)delete phone[k];for(const s of['quickkart','quickserve','plant'])fetch('/api/shot?site='+s).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{desk[s]=URL.createObjectURL(b);each(`img[data-s=${s}]`,i=>{if(!i.closest('.phone'))i.src=desk[s]})}).catch(()=>{})}
+function photos(){for(const k in phone)delete phone[k];for(const s of['quickkart','quickserve','isl','plant'])fetch('/api/shot?site='+s).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{desk[s]=URL.createObjectURL(b);each(`img[data-s=${s}]`,i=>{if(!i.closest('.phone'))i.src=desk[s]})}).catch(()=>{})}
 each('.view',g=>g.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const s=g.dataset.v,f=g.closest('.proj').querySelector('.dev'),i=f.querySelector('img'),ph=b.textContent==='Phone';press(g,b);
  if(!ph){f.classList.remove('phone','busy');if(desk[s]||old[s])i.src=desk[s]||old[s];return}
  f.classList.add('phone','busy');try{if(!phone[s]){const r=await fetch(`/api/shot?site=${s}&view=phone`);if(!r.ok)throw 0;phone[s]=URL.createObjectURL(await r.blob())}
@@ -55,8 +55,8 @@ let live=null;async function stats(){try{
  const r=await fetch('/api/live');if(!r.ok)return;const d=await r.json(),c=d.codeforces,l=d.leetcode;
  if(c)$('cf').textContent=c.solved;if(l){$('lc').textContent=l.solved;$('mix').textContent=[l.easy,l.medium,l.hard].join(', ');$('streak').textContent=l.streak+' days'}
  live=d;const t=+$('cf').textContent+ +$('lc').textContent;if(String(t)!==$('total').getAttribute('aria-label'))total(t);
- each('[data-d]',e=>e.classList.toggle('up',d.projects[e.dataset.d].site.up));
- each('[data-l]',e=>{const p=d.projects[e.dataset.l];e.replaceChildren(p.site.up?'Online. ':'Not responding at the last check. ');if(p.commit)e.append('Latest change, '+day(p.commit.date)+': ',el('a',p.commit.message,{href:p.commit.url}))});
+ each('[data-d]',e=>e.classList.toggle("up",!!d.projects[e.dataset.d]?.site.up));
+ each('[data-l]',e=>{const p=d.projects[e.dataset.l];if(!p)return;e.replaceChildren(p.site.up?'Online. ':'Not responding at the last check. ');if(p.commit)e.append('Latest change, '+day(p.commit.date)+': ',el('a',p.commit.message,{href:p.commit.url}))});
  $('now').textContent='Checked '+new Date(d.checked).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+'. Refreshes every hour.';
  if(d.repos)repoList(d.repos);else{const g=await fetch('https://api.github.com/users/revant123/repos?sort=pushed&per_page=30');if(g.ok)repoList((await g.json()).filter(x=>!x.fork&&x.name!=='revant123').slice(0,6).map(x=>({name:x.name,about:x.description,lang:x.language,date:x.pushed_at,url:x.html_url})))}
 }catch(e){console.warn(e)}}
@@ -77,8 +77,8 @@ $('run').onclick=async()=>{const N=+$('buyers').value,m=+$('milk').value;crowd()
  for(const i of['run','buyers','milk'])$(i).disabled=false;$('run').textContent='Run it again'};
 
 // Skills as keycaps
-const P={k:['QuickKart','#quickkart'],s:['QuickServe','#quickserve'],p:['Plant Disease Recognition','#plant'],i:['Sign language project','#isl'],c:['LeetCode problems','#practice'],r:['Listed on my resume','#resume']};
-const SK='Python:sp,TypeScript:ks,JavaScript:kp,Java:r,C++:c,SQL:ks,React:ks,TanStack Query:ks,HTML:ksp,CSS:ksp,FastAPI:sp,SQLAlchemy:s,Node.js:k,Express:k,REST APIs:ksp,JWT:ks,Server-Sent Events:k,Razorpay:k,PostgreSQL:ks,Redis:ks,Docker:ksp,GitHub Actions:ks,Render:ks,Vercel:sp,Railway:p,TensorFlow:p,Keras:p,PyTorch:i,Vision Transformers:i,Grad-CAM:p,pytest:s,Vitest:ks,k6:k,scikit-learn:p,CNNs:p,Supertest:k,React Testing Library:s,MongoDB:r,OpenCV:r,Git:ksp,Claude Code:ks';
+const P={k:['QuickKart','#quickkart'],s:['QuickServe','#quickserve'],p:['Plant Disease Recognition','#plant'],i:['Indian Sign Language to Text','#isl'],c:['LeetCode problems','#practice'],r:['Listed on my resume','#resume']};
+const SK='Python:spi,TypeScript:ks,JavaScript:kpi,Java:r,C++:c,SQL:ks,React:ks,TanStack Query:ks,HTML:kspi,CSS:kspi,FastAPI:sp,SQLAlchemy:s,Node.js:k,Express:k,REST APIs:ksp,JWT:ks,Server-Sent Events:k,Razorpay:k,PostgreSQL:ks,Redis:ks,Docker:ksp,GitHub Actions:ks,Render:ks,Vercel:spi,Railway:p,TensorFlow:p,Keras:p,PyTorch:i,Vision Transformers:i,Grad-CAM:p,pytest:s,Vitest:ks,k6:k,scikit-learn:p,CNNs:p,Supertest:k,React Testing Library:s,MongoDB:r,OpenCV:i,MediaPipe:i,Git:ksp,Claude Code:ks';
 const pit=$('pit');pit.append(...SK.split(',').map(x=>{const[a,u]=x.split(':');return el('button',a,{type:'button',value:u,ariaPressed:'false'})}));
 const pick=b=>{press(pit,b);$('used').replaceChildren(b.textContent+': ',...[...b.value].map(k=>el('a',P[k][0],{href:P[k][1]})))};pick([...pit.children].find(b=>b.textContent==='Redis'));
 let hop=()=>{};pit.onclick=e=>{const b=e.target.closest('button');if(b){pick(b);hop(b)}};
@@ -100,11 +100,11 @@ document.fonts.ready.then(box);
 $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText('shuklarevant@gmail.com')}catch{ok=false}$('copy').textContent=ok?'Copied':'Select the address to copy it';setTimeout(()=>$('copy').textContent='Copy email',2500)};
 
 // Terminal
-const SITE={quickkart:'https://quickkart-acdk.onrender.com',quickserve:'https://quick-serve-rho.vercel.app',plant:'https://plant-disease-recognition-web.vercel.app',github:'https://github.com/revant123',linkedin:'https://www.linkedin.com/in/revant-shukla/',resume:'Revant_Shukla_Resume.pdf'},log=$('log');
+const SITE={quickkart:'https://quickkart-acdk.onrender.com',quickserve:'https://quick-serve-rho.vercel.app',isl:'https://isl-to-text-tan.vercel.app',plant:'https://plant-disease-recognition-web.vercel.app',github:'https://github.com/revant123',linkedin:'https://www.linkedin.com/in/revant-shukla/',resume:'Revant_Shukla_Resume.pdf'},log=$('log');
 const out=(...n)=>{const d=el('div','');d.append(...n);log.append(d);log.scrollTop=log.scrollHeight},link=(t,h)=>el('a',t,{href:h});
-const CMD={help:()=>out('whoami, projects, status, skills, resume, contact, clear\nopen quickkart | quickserve | plant | github | linkedin | resume'),
+const CMD={help:()=>out('whoami, projects, status, skills, resume, contact, clear\nopen quickkart | quickserve | isl | plant | github | linkedin | resume'),
  whoami:()=>out('Revant Shukla. Full-stack developer, Chennai. B.Tech at SRM, graduating 2027.'),
- projects:()=>{out(link('quickkart','#quickkart'),'   grocery delivery, 27 stores, no overselling at 50 orders a second');out(link('quickserve','#quickserve'),'  food ordering, 3 apps, 881 tests');out(link('plant','#plant'),'       leaf disease model, tested on real field photos')},
+ projects:()=>{out(link('quickkart','#quickkart'),'   grocery delivery, 27 stores, no overselling at 50 orders a second');out(link('quickserve','#quickserve'),'  food ordering, 3 apps, 881 tests');out(link('isl','#isl'),'         sign language to text, 499 words, runs in your browser');out(link('plant','#plant'),'       leaf disease model, tested on real field photos')},
  status:()=>{if(!live)return out('Still loading. Try again in a few seconds.');for(const[k,p]of Object.entries(live.projects))out(k.padEnd(12),p.site.up?'online':'not responding',p.commit?'   last change '+day(p.commit.date):'');out('checked '+new Date(live.checked).toLocaleString('en-IN'))},
  skills:()=>out(SK.split(',').map(x=>x.split(':')[0]).join(', ')),resume:()=>out(link('Revant_Shukla_Resume.pdf',SITE.resume)),contact:()=>out(link('shuklarevant@gmail.com','mailto:shuklarevant@gmail.com')),clear:()=>log.replaceChildren(),
  open:a=>SITE[a]?out('Open ',link(SITE[a].replace('https://',''),SITE[a])):out('Nothing called "'+(a||'')+'". Try: open quickkart')};

@@ -6,7 +6,7 @@ My portfolio site: a black and white coding setup with live data from my project
 
 ## What it does
 
-- Shows new screenshots of my three live projects, their status and latest change, refreshed every hour
+- Shows new screenshots of my four live projects, their status and latest change, refreshed every hour
 - Counts the problems I have solved on Codeforces and LeetCode
 - Demonstrates the overselling bug that [QuickKart](https://github.com/revant123/quickkart) prevents, and the fix
 - Includes a working terminal, skills as keycaps you can throw, and my resume
