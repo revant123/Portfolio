@@ -1,10 +1,11 @@
 // Collects live numbers from GitHub, Codeforces, LeetCode and my own sites. Cached for one hour.
-const REPOS = { quickkart: 'quickkart', quickserve: 'QuickServe', isl: 'Dynamic-Indian-Sign-Language-Recognition-Using-Vision-Transformers', plant: 'plant-disease-recognition' };
+const REPOS = { quickkart: 'quickkart', quickserve: 'QuickServe', isl: 'Dynamic-Indian-Sign-Language-Recognition-Using-Vision-Transformers', plant: 'plant-disease-recognition', codepattern: 'CodePattern-Intelligence-DSA-' };
 const SITES = {
   quickkart: 'https://quickkart-acdk.onrender.com',
   quickserve: 'https://quick-serve-rho.vercel.app',
   isl: 'https://isl-to-text-tan.vercel.app',
   plant: 'https://plant-disease-recognition-web.vercel.app',
+  codepattern: 'https://codepattern-intelligence.vercel.app',
 };
 const UA = { 'user-agent': 'revant-shukla-portfolio' };
 const get = async (url, opt = {}, ms = 20000) => {

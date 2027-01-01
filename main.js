@@ -42,10 +42,10 @@ let rolled=still;function total(v){const t=$('total');t.setAttribute('aria-label
 total(408);if(!still)seen($('total'),()=>{rolled=true;requestAnimationFrame(()=>each('#total span',s=>s.style.transform=`translateY(${s.dataset.y}em)`))},.5);
 
 // Live screenshots and numbers
-const old={quickkart:RAW+'quickkart/main/docs/images/shop.png',quickserve:RAW+'QuickServe/main/docs/screenshots/checkout-desktop.png'},desk={},phone={};
+const old={quickkart:RAW+'quickkart/main/docs/images/shop.png',quickserve:RAW+'QuickServe/main/docs/screenshots/checkout-desktop.png',codepattern:RAW+'CodePattern-Intelligence-DSA-/main/client/public/tour-planner.webp'},desk={},phone={};
 const day=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 each('img[data-s]',i=>{if(old[i.dataset.s])i.src=old[i.dataset.s]});
-function photos(){for(const k in phone)delete phone[k];for(const s of['quickkart','quickserve','isl','plant'])fetch('/api/shot?site='+s).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{desk[s]=URL.createObjectURL(b);each(`img[data-s=${s}]`,i=>{if(!i.closest('.phone'))i.src=desk[s]})}).catch(()=>{})}
+function photos(){for(const k in phone)delete phone[k];for(const s of['quickkart','quickserve','isl','plant','codepattern'])fetch('/api/shot?site='+s).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{desk[s]=URL.createObjectURL(b);each(`img[data-s=${s}]`,i=>{if(!i.closest('.phone'))i.src=desk[s]})}).catch(()=>{})}
 each('.view',g=>g.onclick=async e=>{const b=e.target.closest('button');if(!b)return;const s=g.dataset.v,f=g.closest('.proj').querySelector('.dev'),i=f.querySelector('img'),ph=b.textContent==='Phone';press(g,b);
  if(!ph){f.classList.remove('phone','busy');if(desk[s]||old[s])i.src=desk[s]||old[s];return}
  f.classList.add('phone','busy');try{if(!phone[s]){const r=await fetch(`/api/shot?site=${s}&view=phone`);if(!r.ok)throw 0;phone[s]=URL.createObjectURL(await r.blob())}
@@ -77,8 +77,8 @@ $('run').onclick=async()=>{const N=+$('buyers').value,m=+$('milk').value;crowd()
  for(const i of['run','buyers','milk'])$(i).disabled=false;$('run').textContent='Run it again'};
 
 // Skills as keycaps
-const P={k:['QuickKart','#quickkart'],s:['QuickServe','#quickserve'],p:['Plant Disease Recognition','#plant'],i:['Indian Sign Language to Text','#isl'],c:['LeetCode problems','#practice'],r:['Listed on my resume','#resume']};
-const SK='Python:spi,TypeScript:ks,JavaScript:kpi,Java:r,C++:c,SQL:ks,React:ks,TanStack Query:ks,HTML:kspi,CSS:kspi,FastAPI:sp,SQLAlchemy:s,Node.js:k,Express:k,REST APIs:ksp,JWT:ks,Server-Sent Events:k,Razorpay:k,PostgreSQL:ks,Redis:ks,Docker:ksp,GitHub Actions:ks,Render:ks,Vercel:spi,Railway:p,TensorFlow:p,Keras:p,PyTorch:i,Vision Transformers:i,Grad-CAM:p,pytest:s,Vitest:ks,k6:k,scikit-learn:p,CNNs:p,Supertest:k,React Testing Library:s,MongoDB:r,OpenCV:i,MediaPipe:i,Git:ksp,Claude Code:ks';
+const P={k:['QuickKart','#quickkart'],s:['QuickServe','#quickserve'],p:['Plant Disease Recognition','#plant'],i:['Indian Sign Language to Text','#isl'],d:['CodePattern Intelligence','#codepattern'],c:['LeetCode problems','#practice'],r:['Listed on my resume','#resume']};
+const SK='Python:spi,TypeScript:ks,JavaScript:kpid,Java:r,C++:c,SQL:ksd,React:ksd,TanStack Query:ks,HTML:kspid,CSS:kspid,FastAPI:sp,SQLAlchemy:s,Node.js:kd,Express:kd,REST APIs:kspd,JWT:ks,Server-Sent Events:k,Razorpay:k,PostgreSQL:ksd,Redis:ks,Docker:ksp,GitHub Actions:ks,Render:ksd,Vercel:spid,Railway:p,TensorFlow:p,Keras:p,PyTorch:i,Vision Transformers:i,Grad-CAM:p,pytest:s,Vitest:ks,k6:k,scikit-learn:p,CNNs:p,Supertest:k,React Testing Library:s,MongoDB:r,OpenCV:i,MediaPipe:i,Git:kspd,Claude Code:ks';
 const pit=$('pit');pit.append(...SK.split(',').map(x=>{const[a,u]=x.split(':');return el('button',a,{type:'button',value:u,ariaPressed:'false'})}));
 const pick=b=>{press(pit,b);$('used').replaceChildren(b.textContent+': ',...[...b.value].map(k=>el('a',P[k][0],{href:P[k][1]})))};pick([...pit.children].find(b=>b.textContent==='Redis'));
 let hop=()=>{};pit.onclick=e=>{const b=e.target.closest('button');if(b){pick(b);hop(b)}};
@@ -100,11 +100,11 @@ document.fonts.ready.then(box);
 $('copy').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText('shuklarevant@gmail.com')}catch{ok=false}$('copy').textContent=ok?'Copied':'Select the address to copy it';setTimeout(()=>$('copy').textContent='Copy email',2500)};
 
 // Terminal
-const SITE={quickkart:'https://quickkart-acdk.onrender.com',quickserve:'https://quick-serve-rho.vercel.app',isl:'https://isl-to-text-tan.vercel.app',plant:'https://plant-disease-recognition-web.vercel.app',github:'https://github.com/revant123',linkedin:'https://www.linkedin.com/in/revant-shukla/',resume:'Revant_Shukla_Resume.pdf'},log=$('log');
+const SITE={quickkart:'https://quickkart-acdk.onrender.com',quickserve:'https://quick-serve-rho.vercel.app',isl:'https://isl-to-text-tan.vercel.app',plant:'https://plant-disease-recognition-web.vercel.app',codepattern:'https://codepattern-intelligence.vercel.app',github:'https://github.com/revant123',linkedin:'https://www.linkedin.com/in/revant-shukla/',resume:'Revant_Shukla_Resume.pdf'},log=$('log');
 const out=(...n)=>{const d=el('div','');d.append(...n);log.append(d);log.scrollTop=log.scrollHeight},link=(t,h)=>el('a',t,{href:h});
-const CMD={help:()=>out('whoami, projects, status, skills, resume, contact, clear\nopen quickkart | quickserve | isl | plant | github | linkedin | resume'),
+const CMD={help:()=>out('whoami, projects, status, skills, resume, contact, clear\nopen quickkart | quickserve | isl | plant | codepattern | github | linkedin | resume'),
  whoami:()=>out('Revant Shukla. Full-stack developer, Chennai. B.Tech at SRM, graduating 2027.'),
- projects:()=>{out(link('quickkart','#quickkart'),'   grocery delivery, 27 stores, no overselling at 50 orders a second');out(link('quickserve','#quickserve'),'  food ordering, 3 apps, 881 tests');out(link('isl','#isl'),'         sign language to text, 499 words, 87.4% on new signers');out(link('plant','#plant'),'       leaf disease model, tested on real field photos')},
+ projects:()=>{out('AI / ML');out(link('isl','#isl'),'          sign language to text, 499 words, 87.4% on new signers');out(link('plant','#plant'),'        leaf disease model, tested on real field photos');out('Full stack');out(link('quickkart','#quickkart'),'    grocery delivery, 27 stores, no overselling at 50 orders a second');out(link('quickserve','#quickserve'),'   food ordering, 3 apps, 881 tests');out(link('codepattern','#codepattern'),'  DSA and SQL interview prep, 470 companies')},
  status:()=>{if(!live)return out('Still loading. Try again in a few seconds.');for(const[k,p]of Object.entries(live.projects))out(k.padEnd(12),p.site.up?'online':'not responding',p.commit?'   last change '+day(p.commit.date):'');out('checked '+new Date(live.checked).toLocaleString('en-IN'))},
  skills:()=>out(SK.split(',').map(x=>x.split(':')[0]).join(', ')),resume:()=>out(link('Revant_Shukla_Resume.pdf',SITE.resume)),contact:()=>out(link('shuklarevant@gmail.com','mailto:shuklarevant@gmail.com')),clear:()=>log.replaceChildren(),
  open:a=>SITE[a]?out('Open ',link(SITE[a].replace('https://',''),SITE[a])):out('Nothing called "'+(a||'')+'". Try: open quickkart')};

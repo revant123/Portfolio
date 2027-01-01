@@ -7,6 +7,7 @@ const SITES = {
   quickserve: { url: 'https://quick-serve-rho.vercel.app', name: 'QuickServe' },
   isl: { url: 'https://isl-to-text-tan.vercel.app/?guest', name: 'Indian Sign Language' },
   plant: { url: 'https://plant-disease-recognition-web.vercel.app', name: '' },
+  codepattern: { url: 'https://codepattern-intelligence.vercel.app', name: 'CodePattern' },
 };
 const wait = ms => new Promise(r => setTimeout(r, ms));
 
