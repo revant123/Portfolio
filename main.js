@@ -41,6 +41,12 @@ if(!still)each('b[data-n]',b=>seen(b,()=>{const N=+b.dataset.n,u=b.dataset.u||''
 let rolled=still;function total(v){const t=$('total');t.setAttribute('aria-label',v);t.setAttribute('role','img');t.replaceChildren(...[...String(v)].map((c,i)=>{const s=el('span','');for(let d=0;d<=+c;d++)s.append(el('i',d));s.style.transitionDelay=i*150+'ms';s.dataset.y=-.72*+c;s.style.transform=rolled?`translateY(${s.dataset.y}em)`:'none';return s}))}
 total(408);if(!still)seen($('total'),()=>{rolled=true;requestAnimationFrame(()=>each('#total span',s=>s.style.transform=`translateY(${s.dataset.y}em)`))},.5);
 
+// Group headings: a highlight fills in pixel by pixel, letters rise into it, then a dot-matrix wave keeps passing through
+if(!still)document.fonts.ready.then(()=>each('.kind',h=>{const s=h.firstElementChild,t=s.textContent,cells=Array.from({length:64},(_,i)=>{const e=el('i','');e.style.transitionDelay=(i%16)*35+Math.random()*220+'ms';return e}),px=el('span','',{className:'px'});
+ h.ariaLabel=t;s.ariaHidden='true';px.append(...cells);s.replaceChildren(...[...t].map((c,i)=>{const b=el('b',c===' '?'\u00a0':c);b.style.setProperty('--i',i);return b}));
+ const size=parseFloat(getComputedStyle(s).fontSize);[...s.children].map(b=>[b,b.getBoundingClientRect().width]).forEach(([b,w])=>b.style.width=w/size+'em');
+ s.prepend(px);h.classList.add('wait');seen(h,()=>h.classList.replace('wait','go-in'))}));
+
 // Live screenshots and numbers
 const old={quickkart:RAW+'quickkart/main/docs/images/shop.png',quickserve:RAW+'QuickServe/main/docs/screenshots/checkout-desktop.png',codepattern:RAW+'CodePattern-Intelligence-DSA-/main/client/public/tour-planner.webp'},desk={},phone={};
 const day=d=>new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
@@ -104,7 +110,7 @@ const SITE={quickkart:'https://quickkart-acdk.onrender.com',quickserve:'https://
 const out=(...n)=>{const d=el('div','');d.append(...n);log.append(d);log.scrollTop=log.scrollHeight},link=(t,h)=>el('a',t,{href:h});
 const CMD={help:()=>out('whoami, projects, status, skills, resume, contact, clear\nopen quickkart | quickserve | isl | plant | codepattern | github | linkedin | resume'),
  whoami:()=>out('Revant Shukla. Full-stack developer, Chennai. B.Tech at SRM, graduating 2027.'),
- projects:()=>{out('AI / ML');out(link('isl','#isl'),'          sign language to text, 499 words, 87.4% on new signers');out(link('plant','#plant'),'        leaf disease model, tested on real field photos');out('Full stack');out(link('quickkart','#quickkart'),'    grocery delivery, 27 stores, no overselling at 50 orders a second');out(link('quickserve','#quickserve'),'   food ordering, 3 apps, 881 tests');out(link('codepattern','#codepattern'),'  DSA and SQL interview prep, 470 companies')},
+ projects:()=>{out('Full stack');out(link('quickkart','#quickkart'),'    grocery delivery, 27 stores, no overselling at 50 orders a second');out(link('quickserve','#quickserve'),'   food ordering, 3 apps, 881 tests');out(link('codepattern','#codepattern'),'  DSA and SQL interview prep, 470 companies');out('AI / ML');out(link('isl','#isl'),'          sign language to text, 499 words, 87.4% on new signers');out(link('plant','#plant'),'        leaf disease model, tested on real field photos')},
  status:()=>{if(!live)return out('Still loading. Try again in a few seconds.');for(const[k,p]of Object.entries(live.projects))out(k.padEnd(12),p.site.up?'online':'not responding',p.commit?'   last change '+day(p.commit.date):'');out('checked '+new Date(live.checked).toLocaleString('en-IN'))},
  skills:()=>out(SK.split(',').map(x=>x.split(':')[0]).join(', ')),resume:()=>out(link('Revant_Shukla_Resume.pdf',SITE.resume)),contact:()=>out(link('shuklarevant@gmail.com','mailto:shuklarevant@gmail.com')),clear:()=>log.replaceChildren(),
  open:a=>SITE[a]?out('Open ',link(SITE[a].replace('https://',''),SITE[a])):out('Nothing called "'+(a||'')+'". Try: open quickkart')};
